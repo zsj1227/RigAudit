@@ -36,6 +36,7 @@ let currentReport = null;
 let chatHistory = [];
 let pkReports = [];
 let kbCache = null;
+let budgetEnabled = false;
 
 let apiConfig = {
   provider: 'deepseek',
@@ -201,6 +202,8 @@ async function runAudit(overridePayload = null) {
   const customScenario = document.getElementById('customScenarioInput').value.trim();
   const quotedRaw = document.getElementById('quotedPriceInput').value.trim();
   const quotedPrice = quotedRaw ? Number(quotedRaw) : null;
+  const budgetRaw = budgetEnabled ? document.getElementById('userBudgetInput').value.trim() : '';
+  const userBudget = budgetRaw && Number(budgetRaw) > 0 ? Number(budgetRaw) : null;
 
   const payload = overridePayload || {
     title: document.getElementById('buildTitleInput').value.trim() || '待评估整机方案',
@@ -208,6 +211,7 @@ async function runAudit(overridePayload = null) {
     raw_text: document.getElementById('rawBuildText').value.trim(),
     slots: currentMode === 'slots' ? readSlotInputs() : null,
     quoted_price: quotedPrice,
+    user_budget: userBudget,
     scenario,
     custom_scenario: customScenario,
     api_config: getActiveApiConfig()
@@ -327,6 +331,22 @@ function renderDashboard(r) {
     </div>
   `;
   document.getElementById('priceVerdictExplain').innerHTML = `📊 <strong>价差审计结论：</strong>${escapeHtml(pa.explain)}`;
+
+  const budgetBox = document.getElementById('budgetAuditBox');
+  if (r.budget_audit) {
+    const ba = r.budget_audit;
+    budgetBox.style.display = 'block';
+    budgetBox.className = `budget-audit-box ${ba.status}`;
+    budgetBox.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+        <strong>🎯 心理预算性价比审计（你的预算 ¥${ba.user_budget.toLocaleString()}）</strong>
+        <span class="verdict-pill pill-${ba.status}" style="margin:0;font-size:11px;padding:2px 8px">${escapeHtml(ba.badge)}</span>
+      </div>
+      <div style="color:var(--text-secondary)">${escapeHtml(ba.explain)}</div>
+    `;
+  } else {
+    budgetBox.style.display = 'none';
+  }
 
   // Alerts
   document.getElementById('alertCountText').textContent = `共 ${r.alerts.length} 条发现`;
@@ -812,6 +832,28 @@ function bindEvents() {
         break;
       }
     }
+  });
+
+  // Optional User Budget Toggle
+  function setBudgetEnabled(on) {
+    budgetEnabled = on;
+    document.getElementById('budgetPanelWrap').style.display = on ? 'block' : 'none';
+    document.getElementById('budgetToggleBtn').classList.toggle('active', on);
+    document.getElementById('budgetToggleState').textContent = on ? '已开启' : '未开启';
+    if (on) document.getElementById('userBudgetInput').focus();
+  }
+  document.getElementById('budgetToggleBtn').addEventListener('click', () => setBudgetEnabled(!budgetEnabled));
+  document.getElementById('clearBudgetBtn').addEventListener('click', () => {
+    document.getElementById('userBudgetInput').value = '';
+    setBudgetEnabled(false);
+    runAudit();
+  });
+  document.querySelectorAll('.b-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.getElementById('userBudgetInput').value = chip.dataset.budget;
+      setBudgetEnabled(true);
+      runAudit();
+    });
   });
 
   // Scenario custom toggle

@@ -38,10 +38,10 @@ async def compare_reports(reports: List[Dict[str, Any]], api_config: Optional[Ap
             for r in reports
         )
         ai_verdict = await llm.chat_text(
-            "你是装机对比裁决专家。请用 2~3 句简洁直白的中文给出最终选买裁决，明确指出淘汰哪套、首选哪套以及差价是否值得。",
+            "你是极其严苛、客观、绝不和稀泥的装机对比裁决专家。请用 2~3 句直白犀利的中文给出最终选买裁决，直接点出淘汰哪套（说明硬伤或溢价）、首选哪套，以及多花的每一笔钱到底值不值。",
             [{"role": "user", "content": brief}],
-            temperature=0.3,
-            max_tokens=220,
+            temperature=0.25,
+            max_tokens=240,
         )
         if ai_verdict and len(ai_verdict.strip()) > 20:
             verdict_text = ai_verdict.strip()

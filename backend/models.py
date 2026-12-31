@@ -27,6 +27,7 @@ class AuditRequest(BaseModel):
     raw_text: str = ""
     slots: Optional[BuildSlots] = None
     quoted_price: Optional[int] = None
+    user_budget: Optional[int] = None
     scenario: str = "gaming2k"
     custom_scenario: str = ""
     api_config: Optional[ApiConfig] = None

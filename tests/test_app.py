@@ -153,3 +153,51 @@ def test_pk_and_chat_and_ocr_without_key():
     }).json()
     assert ocr["ok"] is False
     assert "API" in ocr["error"] or "密钥" in ocr["error"]
+
+
+def test_strict_scoring_and_optional_user_budget():
+    # 1. Aesthetic bloat + 8GB GPU + non-ATX3 PSU on 2K build should be strictly penalized
+    bloat = client.post("/api/audit", json={
+        "title": "面子工程海景房测试单",
+        "quoted_price": 6899,
+        "scenario": "gaming2k",
+        "raw_text": (
+            "CPU：AMD R5 7500F\n主板：铭瑄 MS-终结者 B650M WIFI\n"
+            "显卡：RTX 4060 Ti 8G\n内存：金百达 32G DDR5 6000 C30\n"
+            "固态：铠侠 SD10 1TB TLC\n电源：长城 650W 铜牌直出\n"
+            "散热：瓦尔基里 GL360 360一体式水冷\n机箱：常规海景房双面玻璃机箱"
+        ),
+    }).json()
+    assert bloat["budget_audit"] is None
+    assert bloat["score"] < 76
+    alert_text = " ".join(a["title"] for a in bloat["alerts"])
+    assert "360" in alert_text or "8GB" in alert_text or "ATX 3" in alert_text
+
+    # 2. Over-budget audit should trigger danger status and lower score
+    sweet = DEMO_PRESETS[1]
+    over_b = client.post("/api/audit", json={
+        "title": sweet["title"],
+        "raw_text": sweet["raw_text"],
+        "quoted_price": sweet["quoted_price"],
+        "user_budget": 9000,
+        "scenario": "gaming2k",
+    }).json()
+    assert over_b["budget_audit"]["status"] == "danger"
+    assert over_b["budget_audit"]["diff_from_budget"] > 3000
+
+    # 3. Within budget but weak GPU efficiency (10K budget with 4060 8G)
+    low_eff = client.post("/api/audit", json={
+        "title": "高预算低显卡测试",
+        "raw_text": (
+            "CPU：AMD R5 7500F\n主板：华硕 TUF B650M 重炮手\n"
+            "显卡：NVIDIA RTX 4060 8G\n内存：金百达 32G DDR5 6000 C30\n"
+            "固态：致态 TiPlus7100 2TB\n电源：海韵 FOCUS GX-850 ATX3.1\n"
+            "散热：利民 PA120 SE\n机箱：联力 鬼斧 216"
+        ),
+        "quoted_price": 8500,
+        "user_budget": 10000,
+        "scenario": "gaming2k",
+    }).json()
+    assert low_eff["budget_audit"]["status"] == "warn"
+    assert "显卡档位" in low_eff["budget_audit"]["badge"]
+
