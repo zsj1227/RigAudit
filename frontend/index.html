@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RigAudit · 智能整机评估与避坑助手</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">RA</div>
+      <span>RigAudit 整机评估助手</span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="主导航">
+      <button class="nav-tab active" data-view="workbench">⚡ 整机评估工作台</button>
+      <button class="nav-tab" data-view="pk">⚖️ 多方案横向 PK <span class="pk-count-badge" id="pkCountBadge">0</span></button>
+      <button class="nav-tab" data-view="kb">📚 硬件避坑参考库</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="api-status-btn" id="openApiModalBtn">
+        <span class="status-dot" id="apiStatusDot"></span>
+        <span id="apiStatusLabel">设置 API 密钥</span>
+      </button>
+      <button class="btn btn-sm" id="themeToggle">🌓 主题</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: WORKBENCH ==================== -->
+    <section class="view-section active" id="view-workbench">
+      <div class="workspace-grid">
+        <!-- LEFT INPUT PANEL -->
+        <aside class="input-panel">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📥 导入整机配置单</div>
+              <span class="mono" style="font-size:11px;color:var(--text-muted)">链接 / 截图 / 文本</span>
+            </div>
+            <div class="card-body">
+              <div class="input-mode-tabs">
+                <button class="mini-tab active" data-mode="link">🔗 电商链接</button>
+                <button class="mini-tab" data-mode="ocr">📷 截图识单</button>
+                <button class="mini-tab" data-mode="text">📝 贴配置</button>
+                <button class="mini-tab" data-mode="slots">🧩 8大件</button>
+              </div>
+
+              <!-- MODE 1: E-COMMERCE LINK -->
+              <div id="modeLinkWrap">
+                <span class="field-label">粘贴淘宝 / 京东 / 抖音整机链接或分享口令</span>
+                <div class="platform-pills">
+                  <button class="plat-pill plat-dy" data-sample-link="douyin">示例：抖音直播间</button>
+                  <button class="plat-pill plat-jd" data-sample-link="jd">示例：京东整机</button>
+                  <button class="plat-pill plat-tb" data-sample-link="taobao">示例：淘宝口令</button>
+                </div>
+                <textarea class="build-textarea" id="ecomLinkInput" style="min-height:84px" placeholder="粘贴淘宝、京东或抖音商品链接/分享口令..."></textarea>
+                <div style="display:flex;gap:8px;margin-top:8px;">
+                  <button class="btn btn-primary btn-sm" style="flex:1" id="parseLinkBtn">🔎 识别链接并提取配置</button>
+                </div>
+                <div class="link-result-box" id="linkResultBox"></div>
+              </div>
+
+              <!-- MODE 2: SCREENSHOT / PHOTO OCR -->
+              <div id="modeOcrWrap" style="display:none">
+                <span class="field-label">上传配置单截图 / 拍照（支持直接 Ctrl+V 粘贴截图）</span>
+                <div class="ocr-dropzone" id="ocrDropzone">
+                  <input type="file" id="ocrFileInput" accept="image/*" style="display:none" />
+                  <div style="font-size:22px;margin-bottom:4px">📸</div>
+                  <div style="font-weight:700;font-size:12.5px">点击上传 / 拖拽图片 / Ctrl+V 粘贴</div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:3px">支持直播间配置图、淘宝详情页长图、装机店手写单</div>
+                  <img id="ocrPreviewImg" class="ocr-preview-img" alt="上传预览" />
+                </div>
+                <div class="ocr-mock-card" id="ocrResultCard"></div>
+              </div>
+
+              <!-- MODE 3: RAW TEXT -->
+              <div id="modeTextWrap" style="display:none">
+                <span class="field-label">自由粘贴配置单文本</span>
+                <textarea class="build-textarea" id="rawBuildText" spellcheck="false" placeholder="每行一项配件，例如：&#10;CPU：R7 7800X3D&#10;主板：微星 B650M 迫击炮&#10;显卡：RTX 5070 Ti..."></textarea>
+              </div>
+
+              <!-- MODE 4: 8 SLOTS -->
+              <div id="modeSlotsWrap" style="display:none">
+                <span class="field-label">逐件编辑 8 大配件</span>
+                <div class="slot-list" id="slotInputs"></div>
+              </div>
+
+              <hr style="border:none;border-top:1px solid var(--border);margin:14px 0 12px" />
+
+              <span class="field-label">快捷示例方案（点击体验对比）</span>
+              <div class="preset-grid" id="presetGrid"></div>
+
+              <div class="form-row">
+                <div>
+                  <label class="field-label" for="buildTitleInput">方案名称</label>
+                  <input class="form-control" id="buildTitleInput" value="待评估整机方案" />
+                </div>
+                <div>
+                  <label class="field-label" for="quotedPriceInput">整机标价 (¥)</label>
+                  <input class="form-control mono" id="quotedPriceInput" type="number" step="100" placeholder="自动识别或手动填" />
+                </div>
+              </div>
+
+              <div style="margin-top:10px;">
+                <label class="field-label" for="scenarioSelect">核心使用场景</label>
+                <select class="form-control" id="scenarioSelect">
+                  <option value="gaming2k">2K 高刷 3A / 网游</option>
+                  <option value="gaming4k">4K 光追 3A 游戏</option>
+                  <option value="ai">本地 AI 大模型 / 深度学习</option>
+                  <option value="creator">剪辑 / 3D 渲染生产力</option>
+                  <option value="office">日常办公 / 静音家用</option>
+                  <option value="custom">✏️ 自定义使用场景...</option>
+                </select>
+              </div>
+
+              <div id="customScenarioWrap" style="display:none;margin-top:9px;">
+                <label class="field-label" for="customScenarioInput">输入你的具体使用需求</label>
+                <input class="form-control" id="customScenarioInput" placeholder="例：黑神话悟空 2K 高画质 + 偶尔 PR 剪辑 4K + 静音" />
+              </div>
+
+              <div style="display:flex;gap:8px;margin-top:13px;">
+                <button class="btn btn-primary" style="flex:1" id="runAuditBtn">⚡ 开始深度评估</button>
+                <button class="btn" id="addToPkBtn" title="将当前评估结果加入横向 PK">⚖️ 加入 PK</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📋 评估检查进度</div>
+              <span class="mono" id="traceStatus" style="font-size:11px;color:var(--good)">就绪</span>
+            </div>
+            <div class="card-body">
+              <div class="pipeline-steps" id="pipelineSteps"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT DASHBOARD -->
+        <div class="dashboard-stack">
+          <!-- HERO OVERVIEW -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title" id="reportTitle">整机评估总览</div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="verdict-pill pill-purple" id="sourceTag" style="margin:0;font-size:11px">待评估</span>
+                <button class="btn btn-sm" id="gotoPkFromHeroBtn">⚖️ 去横向 PK 对比</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="hero-grid">
+                <div class="score-ring-wrap">
+                  <svg width="134" height="134" viewBox="0 0 134 134" id="scoreRingSvg"></svg>
+                  <div class="verdict-pill" id="verdictPill">评估中</div>
+                  <div style="font-size:11.5px;color:var(--text-muted);margin-top:6px" id="verdictSub"></div>
+                </div>
+                <div>
+                  <div class="kpi-grid" id="kpiGrid"></div>
+                  <div class="summary-comment" id="summaryComment"></div>
+                </div>
+                <div class="radar-box">
+                  <svg width="236" height="210" viewBox="0 0 236 210" id="radarSvg"></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PREBUILT VS DIY PRICE DIFF AUDIT -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">💰 整机报价 vs 单独购买散件差价审计</div>
+              <span class="verdict-pill" id="priceDiffBadge" style="margin:0;font-size:11.5px"></span>
+            </div>
+            <div class="card-body">
+              <div class="price-compare-hero" id="priceCompareHero"></div>
+              <div class="price-bar-compare" id="priceBarCompare"></div>
+              <div style="font-size:12.5px;color:var(--text-secondary)" id="priceVerdictExplain"></div>
+            </div>
+          </div>
+
+          <!-- ALERTS -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🚨 关键暗坑与避坑结论</div>
+              <span class="mono" style="font-size:11.5px;color:var(--text-muted)" id="alertCountText"></span>
+            </div>
+            <div class="card-body">
+              <div class="alerts-list" id="alertsList"></div>
+            </div>
+          </div>
+
+          <!-- 8 PARTS TABLE -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🔍 8 大配件逐件拆解 + 单买参考价</div>
+              <span style="font-size:12px;color:var(--text-muted)">点击任意一行展开底层供电 / 电源架构 / 颗粒详情</span>
+            </div>
+            <div class="table-wrap">
+              <table class="audit-table">
+                <thead>
+                  <tr>
+                    <th style="width:68px">品类</th>
+                    <th style="width:225px">配件型号与散件参考价</th>
+                    <th style="width:115px">用料评级</th>
+                    <th>核心拆解指标</th>
+                    <th style="width:240px">专家点评</th>
+                  </tr>
+                </thead>
+                <tbody id="partsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- COMPAT & OPTIMIZATION -->
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🔌 物理兼容与功耗安全校验</div>
+                <span class="mono" style="font-size:11.5px" id="compatSummary"></span>
+              </div>
+              <div class="card-body">
+                <div style="margin-bottom:14px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600">
+                    <span>满载功耗 & 瞬时尖峰余量</span>
+                    <span class="mono" id="powerRatioText"></span>
+                  </div>
+                  <div class="power-bar-track"><div class="power-bar-fill" id="powerBarFill"></div></div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)" id="powerDetailText"></div>
+                </div>
+                <div class="check-list" id="compatList"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🛠️ 去丐整改与平替建议</div>
+                <span class="mono" style="font-size:11.5px;color:var(--good)" id="optScoreGain"></span>
+              </div>
+              <div class="card-body">
+                <div class="diff-list" id="optDiffList"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE CHAT -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">💬 继续追问与改配建议</div>
+              <span style="font-size:11.5px;color:var(--text-muted)">结合当前配置单与你的使用场景实时解答</span>
+            </div>
+            <div class="card-body">
+              <div class="quick-prompts" id="quickPrompts"></div>
+              <div class="chat-messages" id="chatMessages"></div>
+              <div class="chat-input-row">
+                <input class="form-control" id="chatInput" placeholder="输入问题，例如：自购散件能省多少钱？预算砍到 8000 怎么改？" />
+                <button class="btn btn-primary" id="sendChatBtn">发送</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MULTI-BUILD PK ==================== -->
+    <section class="view-section" id="view-pk">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <div class="card-title">⚖️ 多方案横向 PK 对比台（支持 2~4 套整机同屏对比）</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn btn-sm" id="resetDemoPkBtn">恢复默认 3 套示例</button>
+            <button class="btn btn-sm btn-primary" id="backToWorkBtn">+ 返回添加更多方案</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="pk-top-grid">
+            <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-subtle);">
+              <div style="font-size:12.5px;font-weight:700;margin-bottom:6px">六维能力叠加雷达图</div>
+              <svg width="265" height="230" viewBox="0 0 265 230" id="pkRadarSvg"></svg>
+              <div id="pkRadarLegend" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px;font-size:11.5px;"></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="pk-cards-row" id="pkSummaryCards"></div>
+              <div class="summary-comment" id="pkVerdictBox" style="margin-top:0">正在计算横向对比结论...</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="pk-table" id="pkMatrixTable"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: REFERENCE LIBRARY ==================== -->
+    <section class="view-section" id="view-kb">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📚 硬件避坑与用料参考库</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-sm btn-primary" data-kb="mobo">主板供电参考</button>
+            <button class="btn btn-sm" data-kb="psu">电源等级参考</button>
+            <button class="btn btn-sm" data-kb="ssd">固态颗粒参考</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px" id="kbDesc"></p>
+          <div class="table-wrap"><table class="kb-table" id="kbTable"></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== API SETTINGS MODAL ==================== -->
+  <div class="modal-backdrop" id="apiModalBackdrop">
+    <div class="modal" role="dialog" aria-labelledby="apiModalTitle">
+      <div class="modal-header">
+        <div style="font-weight:700;font-size:15px" id="apiModalTitle">🔑 设置 AI 模型 API 密钥</div>
+        <button class="btn btn-sm" id="closeApiModalBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <span class="field-label">1. 选择 AI 服务商</span>
+          <div class="provider-grid" id="providerGrid">
+            <button class="prov-btn active" data-prov="deepseek">DeepSeek</button>
+            <button class="prov-btn" data-prov="openai">OpenAI</button>
+            <button class="prov-btn" data-prov="gemini">Google Gemini</button>
+            <button class="prov-btn" data-prov="qwen">通义千问</button>
+            <button class="prov-btn" data-prov="openrouter">OpenRouter</button>
+            <button class="prov-btn" data-prov="custom">其他兼容服务</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="apiBaseUrl">接口地址</label>
+          <input class="form-control mono" id="apiBaseUrl" value="https://api.deepseek.com/v1" />
+        </div>
+
+        <div>
+          <label class="field-label" for="apiKeyInput">API 密钥（仅保存在当前浏览器，安全不外传）</label>
+          <input class="form-control mono" id="apiKeyInput" type="password" placeholder="请输入你的 API Key" />
+        </div>
+
+        <div class="form-row" style="margin-top:0">
+          <div>
+            <label class="field-label" for="textModelInput">评估对话模型</label>
+            <input class="form-control mono" id="textModelInput" value="deepseek-chat" />
+          </div>
+          <div>
+            <label class="field-label" for="visionModelInput">截图识图模型（用于拍照/截图识别）</label>
+            <input class="form-control mono" id="visionModelInput" value="qwen-vl-max" />
+          </div>
+        </div>
+
+        <div style="padding:10px 12px;border-radius:8px;background:var(--info-bg);border:1px solid var(--info-border);font-size:12px;color:var(--text-secondary)">
+          💡 <strong>提示：</strong>不填密钥也能直接使用主板/电源/固态防坑评估、散件差价对比与横向 PK；填入你自己的 API 密钥后，可解锁<strong>截图识单、电商复杂文案识别和深度自由追问</strong>。
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span style="font-size:12px;color:var(--text-muted)" id="apiTestHint">未配置密钥</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm" id="clearApiBtn">清空</button>
+          <button class="btn btn-sm" id="testApiBtn">测试连接</button>
+          <button class="btn btn-sm btn-primary" id="saveApiBtn">保存并启用</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

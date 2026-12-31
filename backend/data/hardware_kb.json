@@ -1,0 +1,508 @@
+{
+  "meta": {
+    "version": "2026.12",
+    "assembly_fee_baseline_cny": 250,
+    "notes": "融合主板 VRM 供电规格、SPL & 超能网电源分级、TechPowerUp SSD 主控颗粒特征及中国大陆主流电商散件参考行情"
+  },
+  "cpus": [
+    {
+      "id": "cpu_12100f", "name": "Intel Core i3-12100F", "aliases": ["12100f", "i3 12100f", "i3-12100f"],
+      "brand": "Intel", "socket": "LGA1700", "ddr_support": ["DDR4", "DDR5"], "pl2_w": 89, "gaming_w": 45,
+      "gaming_score": 56, "prod_score": 45, "price_cny": 460, "tier": "B", "tier_label": "入门够用",
+      "specs": ["4核8线程", "PL2 89W", "LGA1700"], "comment": "百元入门办公/轻网游神U，不挑主板和散热。"
+    },
+    {
+      "id": "cpu_12400f", "name": "Intel Core i5-12400F", "aliases": ["12400f", "i5 12400f", "i5-12400f", "12490f"],
+      "brand": "Intel", "socket": "LGA1700", "ddr_support": ["DDR4", "DDR5"], "pl2_w": 117, "gaming_w": 55,
+      "gaming_score": 68, "prod_score": 60, "price_cny": 680, "tier": "A", "tier_label": "入门甜点",
+      "specs": ["6核12线程", "PL2 117W", "LGA1700"], "comment": "经典高性价比入门游戏U，功耗低不挑供电。"
+    },
+    {
+      "id": "cpu_12600kf", "name": "Intel Core i5-12600KF", "aliases": ["12600kf", "i5 12600kf", "i5-12600kf", "12600k"],
+      "brand": "Intel", "socket": "LGA1700", "ddr_support": ["DDR4", "DDR5"], "pl2_w": 150, "gaming_w": 75,
+      "gaming_score": 76, "prod_score": 72, "price_cny": 980, "tier": "A", "tier_label": "中端性价比",
+      "specs": ["10核16线程", "PL2 150W", "LGA1700"], "comment": "千元内综合性价比出色，建议配带马甲 B760M 主板。"
+    },
+    {
+      "id": "cpu_13400f", "name": "Intel Core i5-13400F", "aliases": ["13400f", "i5 13400f", "i5-13400f", "13490f"],
+      "brand": "Intel", "socket": "LGA1700", "ddr_support": ["DDR4", "DDR5"], "pl2_w": 148, "gaming_w": 65,
+      "gaming_score": 74, "prod_score": 70, "price_cny": 880, "tier": "B", "tier_label": "中端实用",
+      "specs": ["10核16线程", "PL2 148W", "LGA1700"], "comment": "功耗适中，但性价比通常略逊于 12600KF / 14600KF。"
+    },
+    {
+      "id": "cpu_13600kf", "name": "Intel Core i5-13600KF", "aliases": ["13600kf", "i5 13600kf", "i5-13600kf", "13600k"],
+      "brand": "Intel", "socket": "LGA1700", "ddr_support": ["DDR4", "DDR5"], "pl2_w": 181, "gaming_w": 90,
+      "gaming_score": 84, "prod_score": 82, "price_cny": 1350, "tier": "A", "tier_label": "中端全能",
+      "specs": ["14核20线程", "PL2 181W", "LGA1700"], "comment": "游戏与生产力兼顾，需配 10 相以上带散热马甲主板。"
+    },
+    {
+      "id": "cpu_14400f", "name": "Intel Core i5-14400F", "aliases": ["14400f", "i5 14400f", "i5-14400f", "14490f"],
+      "brand": "Intel", "socket": "LGA1700", "ddr_support": ["DDR4", "DDR5"], "pl2_w": 148, "gaming_w": 65,
+      "gaming_score": 75, "prod_score": 71, "price_cny": 950, "tier": "B", "tier_label": "中端常规",
+      "specs": ["10核16线程", "PL2 148W", "LGA1700"], "comment": "稳妥够用，适合预算 5-6K 的均衡主机。"
+    },
+    {
+      "id": "cpu_14600kf", "name": "Intel Core i5-14600KF", "aliases": ["14600kf", "i5 14600kf", "i5-14600kf", "14600k"],
+      "brand": "Intel", "socket": "LGA1700", "ddr_support": ["DDR4", "DDR5"], "pl2_w": 181, "gaming_w": 92,
+      "gaming_score": 86, "prod_score": 84, "price_cny": 1490, "tier": "A", "tier_label": "中高端甜点",
+      "specs": ["14核20线程", "PL2 181W", "LGA1700"], "comment": "Intel 平台高性价比主力，建议配 B760M 迫击炮/重炮手级主板与双塔风冷。"
+    },
+    {
+      "id": "cpu_14700kf", "name": "Intel Core i7-14700KF", "aliases": ["14700kf", "14700k", "i7 14700kf", "i7-14700kf", "i7 14700k", "14700f"],
+      "brand": "Intel", "socket": "LGA1700", "ddr_support": ["DDR4", "DDR5"], "pl2_w": 253, "gaming_w": 115,
+      "gaming_score": 90, "prod_score": 93, "price_cny": 2350, "tier": "A", "tier_label": "高功耗强U",
+      "specs": ["20核28线程", "PL2 253W", "LGA1700"], "comment": "多核与游戏都很强，但满载 253W+ 对主板供电和 360 水冷要求极高，绝不能配丐板。"
+    },
+    {
+      "id": "cpu_14900k", "name": "Intel Core i9-14900K", "aliases": ["14900k", "14900kf", "i9 14900k", "i9-14900k"],
+      "brand": "Intel", "socket": "LGA1700", "ddr_support": ["DDR4", "DDR5"], "pl2_w": 253, "gaming_w": 135,
+      "gaming_score": 92, "prod_score": 96, "price_cny": 3299, "tier": "A", "tier_label": "发烧旗舰",
+      "specs": ["24核32线程", "PL2 253W+", "LGA1700"], "comment": "发热与功耗门槛极高，必须搭配 Z790 旗舰供电主板与顶级 360 水冷，并更新最新微码 BIOS。"
+    },
+    {
+      "id": "cpu_265k", "name": "Intel Core Ultra 7 265K", "aliases": ["265k", "265kf", "ultra 7 265k", "u7 265k"],
+      "brand": "Intel", "socket": "LGA1851", "ddr_support": ["DDR5"], "pl2_w": 250, "gaming_w": 95,
+      "gaming_score": 86, "prod_score": 94, "price_cny": 2499, "tier": "A", "tier_label": "新平台生产力",
+      "specs": ["20核20线程", "PL2 250W", "LGA1851", "仅DDR5"], "comment": "生产力与能效比改善明显，需配 B860/Z890 主板与 DDR5 内存。"
+    },
+    {
+      "id": "cpu_5600", "name": "AMD Ryzen 5 5600", "aliases": ["5600", "r5 5600", "5600x", "r5-5600"],
+      "brand": "AMD", "socket": "AM4", "ddr_support": ["DDR4"], "pl2_w": 76, "gaming_w": 50,
+      "gaming_score": 66, "prod_score": 56, "price_cny": 599, "tier": "A", "tier_label": "老平台性价比",
+      "specs": ["6核12线程", "PPT 76W", "AM4"], "comment": "极致预算 3-4K 主机首选，但 AM4 平台已无后续新架构升级空间。"
+    },
+    {
+      "id": "cpu_7500f", "name": "AMD Ryzen 5 7500F", "aliases": ["7500f", "r5 7500f", "r5-7500f"],
+      "brand": "AMD", "socket": "AM5", "ddr_support": ["DDR5"], "pl2_w": 88, "gaming_w": 55,
+      "gaming_score": 81, "prod_score": 68, "price_cny": 960, "tier": "A", "tier_label": "AM5甜点神U",
+      "specs": ["6核12线程", "PPT 88W", "AM5", "仅DDR5"], "comment": "千元内游戏性价比王者，功耗极低，百元风冷即可压制。"
+    },
+    {
+      "id": "cpu_9600x", "name": "AMD Ryzen 5 9600X", "aliases": ["9600x", "r5 9600x", "r5-9600x"],
+      "brand": "AMD", "socket": "AM5", "ddr_support": ["DDR5"], "pl2_w": 88, "gaming_w": 58,
+      "gaming_score": 87, "prod_score": 76, "price_cny": 1399, "tier": "A", "tier_label": "新一代甜点",
+      "specs": ["6核12线程 Zen5", "PPT 88W", "AM5"], "comment": "单核极强、极度凉快省电，8-9K 主流游戏机极佳选择。"
+    },
+    {
+      "id": "cpu_9700x", "name": "AMD Ryzen 7 9700X", "aliases": ["9700x", "r7 9700x", "r7-9700x", "7700", "7700x"],
+      "brand": "AMD", "socket": "AM5", "ddr_support": ["DDR5"], "pl2_w": 105, "gaming_w": 68,
+      "gaming_score": 90, "prod_score": 85, "price_cny": 1999, "tier": "A", "tier_label": "全能八核",
+      "specs": ["8核16线程 Zen5", "PPT 88-105W", "AM5"], "comment": "游戏与创作兼顾，能效比非常出色，双塔风冷轻松镇压。"
+    },
+    {
+      "id": "cpu_7800x3d", "name": "AMD Ryzen 7 7800X3D", "aliases": ["7800x3d", "r7 7800x3d", "r7-7800x3d"],
+      "brand": "AMD", "socket": "AM5", "ddr_support": ["DDR5"], "pl2_w": 88, "gaming_w": 65,
+      "gaming_score": 96, "prod_score": 78, "price_cny": 2499, "tier": "S", "tier_label": "游戏神U",
+      "specs": ["8核16线程", "96MB 3D缓存", "游戏功耗~65W", "AM5"], "comment": "网游与 3A 的 1% Low 帧顶级标杆，功耗极低且百元双塔风冷即可稳压。"
+    },
+    {
+      "id": "cpu_9800x3d", "name": "AMD Ryzen 7 9800X3D", "aliases": ["9800x3d", "r7 9800x3d", "r7-9800x3d"],
+      "brand": "AMD", "socket": "AM5", "ddr_support": ["DDR5"], "pl2_w": 125, "gaming_w": 75,
+      "gaming_score": 100, "prod_score": 86, "price_cny": 3499, "tier": "S", "tier_label": "游戏天花板",
+      "specs": ["8核16线程 Zen5", "第二代3D缓存", "PPT 125W", "AM5"], "comment": "消费级游戏性能天花板，散热优化明显，配中端 B650/B850 与双塔风冷即满血。"
+    },
+    {
+      "id": "cpu_9950x", "name": "AMD Ryzen 9 9950X", "aliases": ["9950x", "r9 9950x", "r9-9950x", "7950x", "9950x3d"],
+      "brand": "AMD", "socket": "AM5", "ddr_support": ["DDR5"], "pl2_w": 200, "gaming_w": 105,
+      "gaming_score": 94, "prod_score": 100, "price_cny": 4299, "tier": "S", "tier_label": "多核旗舰",
+      "specs": ["16核32线程", "PPT 200W", "AVX-512", "AM5"], "comment": "剪辑、编译、渲染与本地 AI 混合推理顶级核心，建议配 12 相以上扎实主板与 360 水冷。"
+    }
+  ],
+  "motherboards": [
+    {
+      "id": "mb_h610_gaiban", "name": "二线/入门 H610M-K D4（无马甲丐板）",
+      "aliases": ["h610", "h610m", "h610m-k", "h610m-e", "h610m-a", "h610丐板"],
+      "socket": "LGA1700", "chipset": "H610", "ddr": "DDR4", "form_factor": "M-ATX",
+      "vrm_spec": "6+1+1 相分立上下桥 MOSFET", "vrm_max_w": 105, "has_vrm_heatsink": false,
+      "pcb_layers": 4, "m2_slots": 1, "price_cny": 399, "tier": "F", "tier_label": "极限丐板",
+      "specs": ["6+1+1相分立MOS", "无VRM马甲", "仅1个M.2 PCIe3.0", "4层PCB"],
+      "comment": "办公入门丐板，仅适合带 i3 或锁功耗低端 i5；带 i5-K / i7 会严重触发供电过热降频。",
+      "advice": "若搭配 13600KF/14600KF/14700KF，至少换微星 B760M 迫击炮 II 或华硕 TUF B760M 重炮手 II。"
+    },
+    {
+      "id": "mb_b760_gaiban", "name": "入门缩水 B760M（如 PRIME B760M-K / PRO B760M-E）",
+      "aliases": ["b760m-k", "b760m-e", "b760m-d", "prime b760m-k", "pro b760m-e", "b760m丐板"],
+      "socket": "LGA1700", "chipset": "B760", "ddr": "DDR4", "form_factor": "M-ATX",
+      "vrm_spec": "6+1+1 相分立上下桥（半残小铝块）", "vrm_max_w": 125, "has_vrm_heatsink": false,
+      "pcb_layers": 4, "m2_slots": 2, "price_cny": 569, "tier": "C", "tier_label": "缩水入门板",
+      "specs": ["6+1+1相分立MOS", "散热简陋", "4层PCB"],
+      "comment": "虽然挂着 B760 名字，但供电规格与 H610 接近，带 12400F 够用，带 14600KF/14700KF 容易功耗墙降频。",
+      "advice": "带中高端 Intel CPU 务必选择 12 相以上 DrMOS 供电的型号。"
+    },
+    {
+      "id": "mb_maxsun_b760", "name": "铭瑄 MS-终结者/挑战者 B760M",
+      "aliases": ["铭瑄b760", "铭瑄 b760", "挑战者b760", "终结者b760", "b760m终结者"],
+      "socket": "LGA1700", "chipset": "B760", "ddr": "DDR5", "form_factor": "M-ATX",
+      "vrm_spec": "8+1+1 相 50A DrMOS", "vrm_max_w": 185, "has_vrm_heatsink": true,
+      "pcb_layers": 6, "m2_slots": 3, "price_cny": 699, "tier": "B", "tier_label": "够用性价比板",
+      "specs": ["8+1+1相 50A DrMOS", "带散热马甲", "3×M.2"],
+      "comment": "供电带 12600KF/14600KF 够用，属于“堆料实在、BIOS 偏简陋”的二线性价比板；带 14700KF 满载略吃力。",
+      "advice": "不折腾超频且预算有限可选；带 i7 建议上迫击炮/重炮手。"
+    },
+    {
+      "id": "mb_msi_b760_mortar", "name": "微星 MAG B760M MORTAR WIFI II 迫击炮",
+      "aliases": ["b760m迫击炮", "b760迫击炮", "b760m mortar", "迫击炮2", "迫击炮ii"],
+      "socket": "LGA1700", "chipset": "B760", "ddr": "DDR5", "form_factor": "M-ATX",
+      "vrm_spec": "12+1+1 相 75A DrMOS", "vrm_max_w": 265, "has_vrm_heatsink": true,
+      "pcb_layers": 6, "m2_slots": 3, "price_cny": 1199, "tier": "A", "tier_label": "中端标杆",
+      "specs": ["12+1+1相 75A DrMOS", "全覆盖装甲", "3×PCIe4.0 M.2", "6层PCB"],
+      "comment": "LGA1700 平台公认的扎实标杆，稳带 14600KF / 14700KF 默频满载无压力。",
+      "advice": "非常稳妥，几乎挑不出用料短板。"
+    },
+    {
+      "id": "mb_asus_b760_tuf", "name": "华硕 TUF GAMING B760M-PLUS WIFI II 重炮手",
+      "aliases": ["b760m重炮手", "b760重炮手", "tuf b760m", "重炮手2", "重炮手ii"],
+      "socket": "LGA1700", "chipset": "B760", "ddr": "DDR5", "form_factor": "M-ATX",
+      "vrm_spec": "12+1+1 相 50A DrMOS", "vrm_max_w": 255, "has_vrm_heatsink": true,
+      "pcb_layers": 6, "m2_slots": 3, "price_cny": 1149, "tier": "A", "tier_label": "一线主力",
+      "specs": ["12+1+1相 50A DrMOS", "厚实装甲", "3×M.2", "支持PCIe5.0"],
+      "comment": "一线售后与 BIOS 体验极佳，供电扎实，稳带 14600KF 与默频 14700KF。",
+      "advice": "闭眼可入的均衡中端板。"
+    },
+    {
+      "id": "mb_z790_mid", "name": "微星/华硕 Z790 中高端大板（如 TUF Z790 / 刀锋）",
+      "aliases": ["z790", "z790-plus", "z790刀锋", "z790小雕", "z790-p"],
+      "socket": "LGA1700", "chipset": "Z790", "ddr": "DDR5", "form_factor": "ATX",
+      "vrm_spec": "16+1+1 相 75A-90A DrMOS", "vrm_max_w": 320, "has_vrm_heatsink": true,
+      "pcb_layers": 6, "m2_slots": 4, "price_cny": 1699, "tier": "S", "tier_label": "旗舰超频板",
+      "specs": ["16+1+1相 75A+ DrMOS", "4×M.2", "ATX大板"],
+      "comment": "供电豪华、扩展接口丰富，专为 14700K/14900K 满血释放设计。",
+      "advice": "搭配带 K 旗舰 U 很合适；配 i5 则略显预算溢出。"
+    },
+    {
+      "id": "mb_b860_mortar", "name": "微星/华硕 B860M 迫击炮/重炮手",
+      "aliases": ["b860", "b860m", "z890", "z890m"],
+      "socket": "LGA1851", "chipset": "B860", "ddr": "DDR5", "form_factor": "M-ATX",
+      "vrm_spec": "12+1+1 相 60A-80A DrMOS", "vrm_max_w": 270, "has_vrm_heatsink": true,
+      "pcb_layers": 6, "m2_slots": 3, "price_cny": 1299, "tier": "A", "tier_label": "新平台扎实款",
+      "specs": ["12相+ DrMOS", "PCIe 5.0", "雷电4/USB4"],
+      "comment": "LGA1851 平台主流扎实选择，供电与高速接口规格完整。",
+      "advice": "搭配 Core Ultra 200 系列处理器很稳妥。"
+    },
+    {
+      "id": "mb_a520_b550", "name": "AM4 B550M / A520M 主板",
+      "aliases": ["b550", "b550m", "a520", "a520m", "b450"],
+      "socket": "AM4", "chipset": "B550", "ddr": "DDR4", "form_factor": "M-ATX",
+      "vrm_spec": "8+2 相供电", "vrm_max_w": 135, "has_vrm_heatsink": true,
+      "pcb_layers": 4, "m2_slots": 2, "price_cny": 499, "tier": "B", "tier_label": "入门老平台",
+      "specs": ["AM4 DDR4", "2×M.2", "适合5600"],
+      "comment": "配 R5 5600 性价比尚可，但若选 A520 则无 PCIe 4.0，且平台已停更。",
+      "advice": "预算 5K 以上建议直接新装 AM5 平台。"
+    },
+    {
+      "id": "mb_a620_gaiban", "name": "入门 A620M 丐板（如 A620M-K / A620M-E）",
+      "aliases": ["a620", "a620m", "a620m-k", "a620m-e"],
+      "socket": "AM5", "chipset": "A620", "ddr": "DDR5", "form_factor": "M-ATX",
+      "vrm_spec": "6+2+1 相分立上下桥（无马甲）", "vrm_max_w": 100, "has_vrm_heatsink": false,
+      "pcb_layers": 4, "m2_slots": 1, "price_cny": 549, "tier": "C", "tier_label": "入门受限丐板",
+      "specs": ["仅支持65W-90W CPU", "无VRM马甲", "不支持PBO超频", "仅1个M.2"],
+      "comment": "配 7500F 勉强能点亮使用，但砍掉了 PBO 与扩展位，未来无法升级 R9 高功耗处理器。",
+      "advice": "多加 150~200 元换入门 B650M 体验和升级空间大得多。"
+    },
+    {
+      "id": "mb_maxsun_b650", "name": "铭瑄 MS-终结者 B650M WIFI",
+      "aliases": ["铭瑄b650", "铭瑄 b650", "终结者b650", "b650m终结者", "挑战者b650", "七彩虹b650"],
+      "socket": "AM5", "chipset": "B650", "ddr": "DDR5", "form_factor": "M-ATX",
+      "vrm_spec": "8+2+1 相 50A DrMOS", "vrm_max_w": 195, "has_vrm_heatsink": true,
+      "pcb_layers": 6, "m2_slots": 2, "price_cny": 749, "tier": "B", "tier_label": "够用性价比板",
+      "specs": ["8+2+1相 50A DrMOS", "带VRM马甲", "6层PCB", "Wi-Fi 6"],
+      "comment": "二线高性价比代表，带 7500F / 9600X / 7800X3D 稳稳够用，缺点是 BIOS 界面调校不如御三家细腻。",
+      "advice": "不折腾深度超频非常划算；看重 BIOS 易用性可加预算选迫击炮或重炮手。"
+    },
+    {
+      "id": "mb_msi_b650_mortar", "name": "微星 MAG B650M MORTAR WIFI 迫击炮",
+      "aliases": ["b650m迫击炮", "b650迫击炮", "b650m mortar", "迫击炮"],
+      "socket": "AM5", "chipset": "B650", "ddr": "DDR5", "form_factor": "M-ATX",
+      "vrm_spec": "12+2+1 相 80A DrMOS", "vrm_max_w": 280, "has_vrm_heatsink": true,
+      "pcb_layers": 6, "m2_slots": 2, "price_cny": 1149, "tier": "A", "tier_label": "中端标杆",
+      "specs": ["12+2+1相 80A DrMOS", "厚实冰霜铠甲", "6层PCB", "Wi-Fi 6E"],
+      "comment": "AM5 平台公认的“非丐板标杆”，供电规格拉满 R9 9950X 都能稳带，散热与做工扎实。",
+      "advice": "无需改动，非常稳妥。"
+    },
+    {
+      "id": "mb_asus_b650_tuf", "name": "华硕 TUF GAMING B650M-PLUS WIFI 重炮手",
+      "aliases": ["b650m重炮手", "b650重炮手", "tuf b650m", "重炮手", "b650m小雕", "b650m aorus"],
+      "socket": "AM5", "chipset": "B650", "ddr": "DDR5", "form_factor": "M-ATX",
+      "vrm_spec": "12+2 相 60A DrMOS", "vrm_max_w": 260, "has_vrm_heatsink": true,
+      "pcb_layers": 6, "m2_slots": 2, "price_cny": 1099, "tier": "A", "tier_label": "一线扎实板",
+      "specs": ["12+2相 60A DrMOS", "PCIe 5.0 M.2", "6层PCB", "一线售后"],
+      "comment": "做工扎实、BIOS 生态友好，稳带 7800X3D / 9800X3D 乃至 9950X 毫无压力。",
+      "advice": "AM5 主流装机闭眼选型号之一。"
+    },
+    {
+      "id": "mb_b850_mortar", "name": "微星/华硕 B850M 迫击炮/重炮手",
+      "aliases": ["b850", "b850m", "b850m迫击炮", "b850m重炮手", "b850m小雕"],
+      "socket": "AM5", "chipset": "B850", "ddr": "DDR5", "form_factor": "M-ATX",
+      "vrm_spec": "12+2+1 相 60A-80A DrMOS", "vrm_max_w": 280, "has_vrm_heatsink": true,
+      "pcb_layers": 6, "m2_slots": 3, "price_cny": 1349, "tier": "A", "tier_label": "新一代主力",
+      "specs": ["12相+ DrMOS", "PCIe 5.0显卡槽", "3×M.2", "Wi-Fi 7"],
+      "comment": "在 B650M 基础上补齐了 PCIe 5.0 显卡插槽与 Wi-Fi 7，战未来属性拉满。",
+      "advice": "预算允许直接上，非常适合搭配 9800X3D / 50 系显卡。"
+    },
+    {
+      "id": "mb_x870_tuf", "name": "华硕 TUF GAMING X870-PLUS WIFI / X870E",
+      "aliases": ["x870", "x870e", "x870-plus", "x870e-creator", "x670", "x670e"],
+      "socket": "AM5", "chipset": "X870", "ddr": "DDR5", "form_factor": "ATX",
+      "vrm_spec": "16+2+1 相 80A DrMOS", "vrm_max_w": 340, "has_vrm_heatsink": true,
+      "pcb_layers": 8, "m2_slots": 4, "price_cny": 2199, "tier": "S", "tier_label": "重装旗舰板",
+      "specs": ["16+2+1相 80A DrMOS", "8层PCB", "双USB4 40G", "4×M.2"],
+      "comment": "顶级供电与高速扩展，稳带 9950X 全核满载；注意部分 X870 的 M.2_2 会与主显卡槽共享通道，副固态请优先装芯片组槽。",
+      "advice": "配 R9 旗舰与高端生产力主机完美；纯配 7500F/9600X 则预算过剩。"
+    }
+  ],
+  "gpus": [
+    {
+      "id": "gpu_4060", "name": "NVIDIA RTX 4060 8G", "aliases": ["4060", "rtx4060", "rtx 4060"],
+      "vram_gb": 8, "tdp_w": 115, "length_mm": 240, "needs_atx3": false,
+      "gaming_score": 60, "ai_score": 52, "price_cny": 2199, "tier": "B", "tier_label": "1080P入门卡",
+      "specs": ["8GB GDDR6", "115W 低功耗", "DLSS 3"], "comment": "1080P 网游与轻度 3A 够用，功耗极低；2K 高画质 3A 显存偏紧。"
+    },
+    {
+      "id": "gpu_4060ti", "name": "NVIDIA RTX 4060 Ti 8G/16G", "aliases": ["4060ti", "rtx4060ti", "rtx 4060 ti"],
+      "vram_gb": 8, "tdp_w": 165, "length_mm": 280, "needs_atx3": false,
+      "gaming_score": 70, "ai_score": 65, "price_cny": 2999, "tier": "B", "tier_label": "主流甜点卡",
+      "specs": ["165W TDP", "DLSS 3", "1080P高刷/2K入门"], "comment": "1080P 畅玩、2K 中高画质够用；若买 16G 版适合轻度本地 AI 入门。"
+    },
+    {
+      "id": "gpu_5060ti", "name": "NVIDIA RTX 5060 Ti 16G", "aliases": ["5060ti", "5060 ti", "rtx5060ti", "5060"],
+      "vram_gb": 16, "tdp_w": 180, "length_mm": 290, "needs_atx3": true,
+      "gaming_score": 76, "ai_score": 74, "price_cny": 3499, "tier": "A", "tier_label": "新一代甜点",
+      "specs": ["16GB GDDR7", "180W TDP", "DLSS 4"], "comment": "16G 大显存版本在 2K 游戏与入门 AI 推理上都比 8G 版从容得多（尽量避开 8G 版）。"
+    },
+    {
+      "id": "gpu_4070s", "name": "NVIDIA RTX 4070 SUPER 12G", "aliases": ["4070s", "4070 super", "4070super", "4070"],
+      "vram_gb": 12, "tdp_w": 220, "length_mm": 300, "needs_atx3": true,
+      "gaming_score": 82, "ai_score": 72, "price_cny": 4399, "tier": "A", "tier_label": "2K高刷主力",
+      "specs": ["12GB GDDR6X", "220W TDP", "12V-2x6"], "comment": "2K 高刷游戏表现非常扎实，功耗控制优秀。"
+    },
+    {
+      "id": "gpu_5070", "name": "NVIDIA RTX 5070 12G", "aliases": ["5070", "rtx5070", "rtx 5070"],
+      "vram_gb": 12, "tdp_w": 250, "length_mm": 312, "needs_atx3": true,
+      "gaming_score": 86, "ai_score": 76, "price_cny": 4299, "tier": "A", "tier_label": "2K甜点主力",
+      "specs": ["12GB GDDR7", "250W TDP", "DLSS 4"], "comment": "2K 游戏性价比极佳；若面向 4K 3A 或本地大模型，12GB 显存略偏紧。"
+    },
+    {
+      "id": "gpu_4070tis", "name": "NVIDIA RTX 4070 Ti SUPER 16G", "aliases": ["4070tis", "4070 ti super", "4070ti super", "4070ti"],
+      "vram_gb": 16, "tdp_w": 285, "length_mm": 325, "needs_atx3": true,
+      "gaming_score": 89, "ai_score": 84, "price_cny": 5899, "tier": "A", "tier_label": "2K天花板/4K入门",
+      "specs": ["16GB GDDR6X", "256-bit位宽", "285W TDP"], "comment": "16G 显存非常适合 2K 拉满与 4K 入门，选购时避开双风扇薄散热的极限缩水卡。"
+    },
+    {
+      "id": "gpu_5070ti", "name": "NVIDIA RTX 5070 Ti 16G", "aliases": ["5070ti", "5070 ti", "rtx5070ti"],
+      "vram_gb": 16, "tdp_w": 300, "length_mm": 325, "needs_atx3": true,
+      "gaming_score": 93, "ai_score": 88, "price_cny": 5999, "tier": "S", "tier_label": "全能次旗舰",
+      "specs": ["16GB GDDR7", "300W TDP", "2K/4K通吃"], "comment": "当前 1.1W-1.3W 预算最值得入手的次旗舰显卡，三风扇大厂入门版（如战斧/魔鹰）性价比极高。"
+    },
+    {
+      "id": "gpu_5080", "name": "NVIDIA RTX 5080 16G", "aliases": ["5080", "rtx5080", "rtx 5080", "4080s", "4080 super", "4080"],
+      "vram_gb": 16, "tdp_w": 360, "length_mm": 335, "needs_atx3": true,
+      "gaming_score": 96, "ai_score": 90, "price_cny": 8299, "tier": "S", "tier_label": "4K旗舰卡",
+      "specs": ["16GB GDDR7", "360W TDP", "建议850W+ ATX3.1"], "comment": "4K 高画质游戏与重度剪辑强卡，需搭配 ATX 3.1 850W 以上优质电源。"
+    },
+    {
+      "id": "gpu_4090_5090", "name": "NVIDIA RTX 4090 / 5090D (24G-32G)", "aliases": ["5090d", "5090", "4090d", "4090", "rtx4090", "rtx5090"],
+      "vram_gb": 24, "tdp_w": 450, "length_mm": 350, "needs_atx3": true,
+      "gaming_score": 100, "ai_score": 100, "price_cny": 13499, "tier": "S", "tier_label": "顶级算力卡",
+      "specs": ["24G~32G大显存", "450W~575W TDP", "必须1000W+ ATX3.1"], "comment": "4K 极致光追与本地部署 32B 大模型核心算力，必须使用原生 12V-2x6 电源线且插紧到底。"
+    },
+    {
+      "id": "gpu_7800xt", "name": "AMD RX 7800 XT 16G", "aliases": ["7800xt", "rx7800xt", "7700xt", "6750gre"],
+      "vram_gb": 16, "tdp_w": 263, "length_mm": 310, "needs_atx3": false,
+      "gaming_score": 81, "ai_score": 55, "price_cny": 3499, "tier": "A", "tier_label": "光栅性价比A卡",
+      "specs": ["16GB大显存", "263W TDP", "纯游戏光栅强"], "comment": "传统光栅游戏与大显存性价比出色，但 AI/CUDA 生态与重度光追弱于同级 N 卡。"
+    },
+    {
+      "id": "gpu_9070xt", "name": "AMD RX 9070 / 9070 XT 16G", "aliases": ["9070xt", "9070 xt", "rx9070", "9070", "7900xt", "7900xtx"],
+      "vram_gb": 16, "tdp_w": 304, "length_mm": 320, "needs_atx3": false,
+      "gaming_score": 91, "ai_score": 68, "price_cny": 4999, "tier": "A", "tier_label": "高性价比次旗舰A卡",
+      "specs": ["16GB显存", "304W TDP", "FSR 4"], "comment": "纯游戏性价比极高；如果有强 AI/CUDA 编程或视频剪辑编解码需求建议优先看 N 卡。"
+    }
+  ],
+  "psus": [
+    {
+      "id": "psu_seasonic_gx850", "name": "海韵 FOCUS GX-850 ATX3.1 金牌全模组",
+      "aliases": ["海韵gx850", "海韵 gx850", "focus gx850", "gx-850", "海韵850", "海韵 850"],
+      "wattage": 850, "atx3": true, "spl_tier": "Tier A", "pplp_grade": "白金/五星级",
+      "topology": "主动PFC + 全桥LLC谐振 + 同步整流 + DC-DC", "capacitor": "全日系 105°C",
+      "warranty_years": 10, "price_cny": 829, "tier": "S", "tier_label": "一线标杆",
+      "specs": ["SPL Tier A", "ATX 3.1 / 原生12V-2x6", "全日系电容", "10年质保"],
+      "comment": "闭眼买不踩雷的一线传家宝电源，纹波与静音表现顶级。"
+    },
+    {
+      "id": "psu_superflower_1000", "name": "振华 LEADEX VII PRO 1000W 白金 ATX3.1",
+      "aliases": ["振华1000", "leadex", "振华 1000w", "海韵1000", "gx-1000", "rog 1000", "雷神1000"],
+      "wattage": 1000, "atx3": true, "spl_tier": "Tier A+", "pplp_grade": "超白金级",
+      "topology": "主动PFC + 全桥LLC + DC-DC", "capacitor": "全日系 105°C",
+      "warranty_years": 10, "price_cny": 1099, "tier": "S", "tier_label": "白金旗舰",
+      "specs": ["SPL Tier A+", "1000W 白金 ATX3.1", "全日系电容"],
+      "comment": "顶级大厂旗舰方案，稳压 4090/5090D 瞬时尖峰毫无压力。"
+    },
+    {
+      "id": "psu_msi_a850g", "name": "微星 MPG A850G PCIE5 / 华硕 TUF 850W ATX3",
+      "aliases": ["a850g", "a750g", "a1000g", "微星850", "华硕850", "tuf 850", "雷鹰850"],
+      "wattage": 850, "atx3": true, "spl_tier": "Tier A", "pplp_grade": "金牌一线",
+      "topology": "主动PFC + 半桥/全桥LLC + DC-DC", "capacitor": "全日系 105°C",
+      "warranty_years": 10, "price_cny": 799, "tier": "S", "tier_label": "一线扎实款",
+      "specs": ["SPL Tier A", "ATX 3.0/3.1", "10年质保"],
+      "comment": "一线大厂成熟代工方案，动态响应优秀。"
+    },
+    {
+      "id": "psu_sama_xp850", "name": "先马 XP850 V3 / 黑钻 850W ATX3.1 金牌全模组",
+      "aliases": ["先马xp850", "xp850", "先马黑钻850", "黑钻850", "先马850", "九州风神pq850", "pq850g", "利民tg850", "长城g7", "长城x7", "鑫谷昆仑"],
+      "wattage": 850, "atx3": true, "spl_tier": "Tier A-/B+", "pplp_grade": "超能网银星+",
+      "topology": "主动PFC + LLC谐振 + DC-DC", "capacitor": "日系主电容 105°C",
+      "warranty_years": 10, "price_cny": 569, "tier": "A", "tier_label": "国产扎实款",
+      "specs": ["ATX 3.1 / 12V-2x6", "LLC+DC-DC", "超能网高分"],
+      "comment": "国产高性价比口碑主力，在保证安全底线与原生接口的前提下省出几百元预算。"
+    },
+    {
+      "id": "psu_sama_xp750", "name": "先马 XP750 V3 / 利民 TG750 ATX3.1 金牌全模组",
+      "aliases": ["xp750", "先马750", "黑钻750", "tg750", "利民750", "pq750g", "九州风神750", "海韵gx750", "a750gl"],
+      "wattage": 750, "atx3": true, "spl_tier": "Tier B+", "pplp_grade": "超能网银星",
+      "topology": "主动PFC + LLC谐振 + DC-DC", "capacitor": "日系主电容",
+      "warranty_years": 7, "price_cny": 469, "tier": "A", "tier_label": "甜品扎实款",
+      "specs": ["750W ATX3.1 金牌", "LLC+DC-DC", "原生12V-2x6"],
+      "comment": "带 4070S / 5070 / 5070Ti 级别甜品主机非常稳健的性价比之选。"
+    },
+    {
+      "id": "psu_entry_550", "name": "大厂入门 550W-650W 铜牌直出（如玄武/MWE/航嘉）",
+      "aliases": ["玄武550", "玄武650", "mwe 550", "mwe 650", "酷冷550", "酷冷650", "航嘉550", "航嘉650", "长城550", "长城650"],
+      "wattage": 600, "atx3": false, "spl_tier": "Tier C", "pplp_grade": "入门合格",
+      "topology": "主动PFC + 双管正激 + DC-DC", "capacitor": "台系电容",
+      "warranty_years": 3, "price_cny": 269, "tier": "B", "tier_label": "仅限入门中低配",
+      "specs": ["SPL Tier C", "非ATX3.0", "适合4060级别"],
+      "comment": "带 4060 / 核显主机合格够用；但不建议带 280W+ 中高端显卡。"
+    },
+    {
+      "id": "psu_bomb_generic", "name": "杂牌 / 电商特供低价大瓦数电源（双管正激非ATX3）",
+      "aliases": ["杂牌", "额定750w", "额定650w", "额定500w", "双管正激", "非atx3", "铜牌直出杂牌", "山寨电源", "网吧电源"],
+      "wattage": 750, "atx3": false, "spl_tier": "Tier E/F (避坑)", "pplp_grade": "不推荐/高危",
+      "topology": "双管正激 + 单磁放大/肖特基（过时缩水）", "capacitor": "杂牌 85°C 电容",
+      "warranty_years": 1, "price_cny": 259, "tier": "F", "tier_label": "高危丐电",
+      "specs": ["SPL Tier E/F 避坑", "双管正激缩水", "无原生12V-2x6", "保护电路不全"],
+      "comment": "整机最危险的缩水雷区！虚标或纹波超标不仅会导致游戏黑屏重启，极端情况可能带走主板和显卡。"
+    }
+  ],
+  "ssds": [
+    {
+      "id": "ssd_990pro", "name": "三星 990 PRO 2TB (独立DRAM缓存)",
+      "aliases": ["990pro", "990 pro", "sn850x", "p41", "tipro7000", "gm7000"],
+      "capacity_tb": 2, "nand": "原厂 TLC", "has_dram": true, "swap_risk": "极低",
+      "price_cny": 1199, "tier": "S", "tier_label": "旗舰缓存盘",
+      "specs": ["原厂TLC颗粒", "独立2GB DRAM缓存", "PCIe 4.0满速", "1200 TBW"],
+      "comment": "消费级 PCIe 4.0 顶级性能标杆，重度剪辑、大文件随机读写与本地大模型加载极其稳定。"
+    },
+    {
+      "id": "ssd_tiplus7100", "name": "致态 TiPlus7100 2TB PCIe 4.0 TLC",
+      "aliases": ["tiplus7100", "7100", "致态7100", "致态 7100"],
+      "capacity_tb": 2, "nand": "长江存储原厂 TLC", "has_dram": false, "swap_risk": "低",
+      "price_cny": 799, "tier": "A", "tier_label": "国产口碑盘",
+      "specs": ["长江原厂TLC", "联芸MAP1602", "HMB方案低温", "1200 TBW"],
+      "comment": "原厂直系品牌，颗粒稳定、单面发热低，游戏与日常系统盘口碑极佳。"
+    },
+    {
+      "id": "ssd_kioxia_sd10", "name": "铠侠 SD10 (EXCERIA PLUS G3) / 宏碁 GM7 / 西数 SN770 2TB",
+      "aliases": ["sd10", "铠侠sd10", "gm7", "掠夺者gm7", "sn770", "rc20", "s790"],
+      "capacity_tb": 2, "nand": "原厂 TLC", "has_dram": false, "swap_risk": "低",
+      "price_cny": 729, "tier": "A", "tier_label": "稳健性价比盘",
+      "specs": ["原厂TLC颗粒", "HMB无缓高稳", "不换料"],
+      "comment": "性价比稳健的原厂 TLC 方案，不抽奖不掉盘。"
+    },
+    {
+      "id": "ssd_nv2_lottery", "name": "金士顿 NV2 / NV3 / 英睿达 P3 Plus (混料/QLC风险)",
+      "aliases": ["nv2", "nv3", "金士顿nv2", "金士顿nv3", "p3 plus", "p3plus"],
+      "capacity_tb": 2, "nand": "TLC/QLC 混用抽奖", "has_dram": false, "swap_risk": "高",
+      "price_cny": 649, "tier": "C", "tier_label": "抽奖缩水盘",
+      "specs": ["主控/颗粒混用", "大概率QLC", "缓外掉速明显"],
+      "comment": "典型“看批次抽奖盘”，抽到 QLC 版本写满缓存后速度暴跌，不建议当主力系统盘。"
+    },
+    {
+      "id": "ssd_qlc_generic", "name": "白牌 / 杂牌 NVMe 固态硬盘（QLC 无缓）",
+      "aliases": ["白牌", "杂牌", "qlc", "无缓qlc", "黑片", "白片"],
+      "capacity_tb": 2, "nand": "降级白片/黑片 QLC", "has_dram": false, "swap_risk": "极高",
+      "price_cny": 540, "tier": "F", "tier_label": "避坑雷盘",
+      "specs": ["降级QLC颗粒", "无DRAM缓存", "缓外<120MB/s", "掉盘风险高"],
+      "comment": "电商整机常见清库存诱饵盘，寿命短、缓外比机械硬盘还慢，重要数据千万别存。"
+    }
+  ],
+  "rams": [
+    {
+      "id": "ram_d5_6000_c30", "name": "大厂 32G (16G×2) DDR5 6000 C30 (海力士A-Die)",
+      "aliases": ["ddr5 6000", "d5 6000", "6000 c30", "6000c30", "掠夺者", "金百达", "光威", "芝奇", "阿斯加特", "海力士a-die"],
+      "ddr": "DDR5", "gb": 32, "price_cny": 689, "tier": "A", "tier_label": "甜点好条",
+      "specs": ["DDR5 6000MHz CL30", "海力士A-Die颗粒", "支持EXPO/XMP"],
+      "comment": "当前 AM5 与 Intel D5 平台的黄金甜点规格，稳定高效。"
+    },
+    {
+      "id": "ram_d5_64g", "name": "大厂 64G (32G×2) DDR5 6000 C30",
+      "aliases": ["64g ddr5", "64gb ddr5", "32g×2", "32gx2", "64g("],
+      "ddr": "DDR5", "gb": 64, "price_cny": 1499, "tier": "S", "tier_label": "生产力大容量",
+      "specs": ["双通道 64GB", "DDR5 6000 CL30", "避开四槽降频"],
+      "comment": "双根 32G 兼顾大容量与高频稳定性，非常适合剪辑与本地 AI 卸载。"
+    },
+    {
+      "id": "ram_d4_3200_brand", "name": "主流 32G (16G×2) DDR4 3200/3600",
+      "aliases": ["ddr4 3600", "d4 3600", "威刚", "英睿达", "科赋"],
+      "ddr": "DDR4", "gb": 32, "price_cny": 399, "tier": "B", "tier_label": "老平台够用",
+      "specs": ["DDR4 3200/3600", "双通道 32GB"],
+      "comment": "配预算级 D4 平台性价比不错，但在万元级主机上会明显拖累网游最低帧。"
+    },
+    {
+      "id": "ram_d4_generic", "name": "杂牌 32G/16G DDR4 3200 普条 (C22)",
+      "aliases": ["杂牌", "ddr4 3200", "d4 3200", "普条"],
+      "ddr": "DDR4", "gb": 32, "price_cny": 320, "tier": "C", "tier_label": "高时序普条",
+      "specs": ["DDR4 3200 CL22", "颗粒不明"],
+      "comment": "高时序混颗粒普条，在中高端主机里属于明显缩水项。"
+    }
+  ],
+  "coolers": [
+    {
+      "id": "cooler_aio360", "name": "一线 360 一体式水冷（如瓦尔基里/利民/雅浚）",
+      "aliases": ["360水冷", "360一体", "gl360", "a360", "冰封核幻", "vk360", "水冷360"],
+      "max_w": 300, "height_mm": 60, "is_aio360": true, "price_cny": 399, "tier": "A", "tier_label": "强力镇压",
+      "specs": ["360冷排", "解热 ~300W+"], "comment": "满载压制 i7/i9/R9 高发热处理器必备。"
+    },
+    {
+      "id": "cooler_dual_tower", "name": "双塔六热管风冷（如利民 PA120 SE / PS120 / 大霜塔）",
+      "aliases": ["pa120", "ps120", "fc140", "双塔", "六热管", "大霜塔", "阿萨辛", "ak620"],
+      "max_w": 240, "height_mm": 155, "is_aio360": false, "price_cny": 149, "tier": "A", "tier_label": "风冷性价比之王",
+      "specs": ["6热管双塔", "解热 ~240W", "高155mm", "无漏液风险"], "comment": "压 7800X3D / 9800X3D / 14600KF 极佳且省心。"
+    },
+    {
+      "id": "cooler_single_4pipe", "name": "四热管单塔风冷（如利民 AX120 R SE）",
+      "aliases": ["ax120", "四热管", "4热管", "单塔", "玄冰400", "雅浚b3"],
+      "max_w": 145, "height_mm": 148, "is_aio360": false, "price_cny": 75, "tier": "B", "tier_label": "入门百元扇",
+      "specs": ["4热管单塔", "解热 130~155W"], "comment": "压 65W-120W 中低功耗 U（如 7500F/9600X/12400F）很划算，但压不住 14700KF 等高功耗 U。"
+    }
+  ],
+  "cases": [
+    {
+      "id": "case_lianli_216", "name": "联力 鬼斧 216 / 安钛克 Flux Pro 网孔高风道机箱",
+      "aliases": ["鬼斧216", "lancool 216", "联力216", "flux pro", "安钛克flux", "追风者xt523"],
+      "max_gpu_mm": 392, "max_cooler_mm": 180, "supports_aio360": true, "airflow": "S",
+      "price_cny": 479, "tier": "A", "tier_label": "风道标杆",
+      "specs": ["全网孔高风道", "显卡限长392mm+", "支持360冷排"], "comment": "自带大尺寸高风量风扇，散热与物理兼容性顶级。"
+    },
+    {
+      "id": "case_mesh_budget", "name": "先马 朱雀 Air / 趣造 / 华硕 AP201 网孔机箱",
+      "aliases": ["朱雀", "air", "ap201", "趣造", "网孔", "mesh", "先马"],
+      "max_gpu_mm": 350, "max_cooler_mm": 165, "supports_aio360": true, "airflow": "A",
+      "price_cny": 159, "tier": "B", "tier_label": "务实高风道",
+      "specs": ["网孔进风", "显卡限长350mm", "性价比高"], "comment": "百元价位不闷罐的务实好箱。"
+    },
+    {
+      "id": "case_seaview", "name": "常规海景房双面玻璃机箱",
+      "aliases": ["海景房", "包豪斯", "无立柱", "玻璃机箱"],
+      "max_gpu_mm": 380, "max_cooler_mm": 165, "supports_aio360": true, "airflow": "B",
+      "price_cny": 269, "tier": "B", "tier_label": "颜值侧进风",
+      "specs": ["侧/底进风", "建议配足反叶风扇", "颜值高"], "comment": "颜值高，但必须装齐底部与侧面进风风扇，否则高功耗显卡易积热。"
+    },
+    {
+      "id": "case_hotbox", "name": "全封闭前板闷罐侧透机箱",
+      "aliases": ["闷罐", "全封闭", "侧透atx", "普通机箱", "杂牌机箱"],
+      "max_gpu_mm": 320, "max_cooler_mm": 155, "supports_aio360": false, "airflow": "F",
+      "price_cny": 139, "tier": "C", "tier_label": "散热闷罐",
+      "specs": ["前板无网孔", "积热+8~12°C", "不支持顶置360"], "comment": "中高端独显放在闷罐箱里会大幅拉高显卡与主板供电温度。"
+    }
+  ]
+}
